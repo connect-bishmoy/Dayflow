@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DayFlow — Your Daily Progress System</title>
+<meta name="description" content="DayFlow — bold editorial daily progress tracker with habits, tasks, exams countdown, analytics, heatmap, Pomodoro & lo-fi focus sounds.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232b8bff'/%3E%3Ccircle cx='13' cy='15' r='5' fill='%23fff' stroke='%230a0a0a' stroke-width='2'/%3E%3Ccircle cx='15' cy='16' r='2.2' fill='%230a0a0a'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============================================================
+     TOP NAV
+     ============================================================ -->
+<header class="top-nav">
+  <div class="nav-left">
+    <span class="nav-brand">DayFlow by</span>
+    <span class="googly-badge" id="googlyBadge" title="Toggle Dark / Light Pop">
+      <span class="eye"><span class="pupil"></span></span>
+      <span class="eye"><span class="pupil"></span></span>
+    </span>
+  </div>
+
+  <nav class="nav-links">
+    <button class="nav-tab active" data-view="dashboard">Dashboard</button>
+    <button class="nav-tab" data-view="habits">Habits</button>
+    <button class="nav-tab" data-view="tasks">Tasks</button>
+    <button class="nav-tab" data-view="analytics">Analytics</button>
+    <button class="nav-tab" data-view="focus">Focus</button>
+  </nav>
+
+  <div class="nav-right">
+    <button class="exam-chip" id="examChip" title="Upcoming exams">📅 <span id="examChipText">No exams</span></button>
+    <button class="btn-pink-brutal" id="quickAddBtn">New Task</button>
+    <button class="btn-data-brutal" id="dataBtn" title="Backup / Export / Import">Data</button>
+  </div>
+</header>
+
+<!-- ============================================================
+     HERO BLUE SECTION
+     ============================================================ -->
+<section class="hero-blue">
+  <div class="mascot-left" aria-hidden="true">
+    <svg viewBox="0 0 240 240" class="spiky-svg">
+      <polygon fill="#0a0a0a" opacity="0.18" transform="translate(6,8)"
+        points="120,10 145,48 188,26 182,74 228,82 194,118 232,148 184,156 190,206 146,182 120,222 94,182 50,206 56,156 8,148 46,118 12,82 58,74 52,26 95,48"/>
+      <polygon fill="#ffa8d5" stroke="#0a0a0a" stroke-width="3"
+        points="120,10 145,48 188,26 182,74 228,82 194,118 232,148 184,156 190,206 146,182 120,222 94,182 50,206 56,156 8,148 46,118 12,82 58,74 52,26 95,48"/>
+      <polygon fill="#ffbde2" opacity="0.7"
+        points="120,34 140,64 172,48 168,86 202,92 176,118 204,140 168,146 172,184 140,166 120,196 100,166 68,184 72,146 36,140 64,118 38,92 72,86 68,48 100,64"/>
+      <ellipse cx="100" cy="105" rx="24" ry="28" fill="#ffffff" stroke="#0a0a0a" stroke-width="3"/>
+      <ellipse cx="128" cy="102" rx="24" ry="28" fill="#ffffff" stroke="#0a0a0a" stroke-width="3"/>
+      <ellipse cx="107" cy="110" rx="11" ry="15" fill="#0a0a0a"/>
+      <ellipse cx="135" cy="107" rx="11" ry="15" fill="#0a0a0a"/>
+      <circle cx="103" cy="103" r="4" fill="#ffffff"/>
+      <circle cx="131" cy="100" r="4" fill="#ffffff"/>
+      <ellipse cx="122" cy="148" rx="18" ry="15" fill="#ff5c35" stroke="#0a0a0a" stroke-width="3"/>
+      <ellipse cx="122" cy="148" rx="8" ry="6" fill="#c93818"/>
+      <ellipse cx="118" cy="143" rx="4" ry="2.5" fill="#ff9c85"/>
+    </svg>
+  </div>
+
+  <div class="hero-center">
+    <p class="hero-kicker">for Students &amp; High Performers</p>
+    <h1 class="hero-display">
+      Best Daily Flow for a<br>
+      <span id="heroGreeting">Winning Semester</span>
+    </h1>
+
+    <div class="hero-cta-wrap">
+      <svg class="squiggle" viewBox="0 0 120 100" aria-hidden="true">
+        <path d="M90,10 C45,20 10,55 25,82 C40,105 85,90 72,65 C60,42 22,42 5,55"
+              fill="none" stroke="#ffe94e" stroke-width="14" stroke-linecap="round"/>
+      </svg>
+      <button class="btn-white-brutal" id="heroActionBtn">Add Habit</button>
+    </div>
+
+    <div class="hero-meta-strip">
+      <span class="meta-pill">📅 <strong id="heroDateText">Today</strong></span>
+      <span class="meta-pill">🔥 Score: <strong id="heroScoreText">0/100</strong></span>
+      <span class="meta-pill">⚡ Actions today: <strong id="heroActionsText">0</strong></span>
+      <button class="meta-pill meta-btn" id="shareStreakBtn">📤 Share Streak</button>
+    </div>
+  </div>
+
+  <div class="mascot-right" aria-hidden="true">
+    <svg viewBox="0 0 280 260" class="hand-card-svg">
+      <circle cx="238" cy="46" r="10" fill="#ffa8d5" stroke="#0a0a0a" stroke-width="2.5"/>
+      <path d="M195,25 L202,42 L220,45 L205,56 L208,74 L193,63 L176,70 L183,53 Z" fill="#ffe94e" stroke="#0a0a0a" stroke-width="2.2"/>
+      <path d="M55,35 Q68,25 78,38" fill="none" stroke="#5ee6f5" stroke-width="5" stroke-linecap="round"/>
+      <path d="M215,220 L222,235 L238,238 L225,247 L227,262 L214,253 L200,258 L206,244 Z" fill="#ffe94e" stroke="#0a0a0a" stroke-width="2"/>
+      <path d="M75,165 C55,145 48,108 62,88 C72,73 90,80 94,98 L102,128 C102,105 110,78 128,74 C144,70 152,86 148,106 L144,132 C152,112 166,92 182,96 C196,100 198,120 190,140 L180,168 C166,205 122,222 90,204 Z"
+            fill="#e6d5ff" stroke="#0a0a0a" stroke-width="3"/>
+      <circle cx="88" cy="128" r="18" fill="#ffa8d5" stroke="#0a0a0a" stroke-width="2.5"/>
+      <circle cx="122" cy="124" r="16" fill="#ffe94e" stroke="#0a0a0a" stroke-width="2.5"/>
+      <g transform="rotate(-14 185 160)">
+        <rect x="111" y="111" width="175" height="118" rx="14" fill="#0a0a0a" opacity="0.16"/>
+        <rect x="105" y="105" width="175" height="118" rx="14" fill="#5ee6f5" stroke="#0a0a0a" stroke-width="3.2"/>
+        <rect x="115" y="115" width="155" height="98" rx="10" fill="#7af0fc" opacity="0.6"/>
+        <circle cx="172" cy="155" r="22" fill="#7ddb6e" stroke="#0a0a0a" stroke-width="2.5"/>
+        <text x="172" y="163" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="22" fill="#0a0a0a">$</text>
+        <circle cx="212" cy="145" r="22" fill="#a5eb94" stroke="#0a0a0a" stroke-width="2.5"/>
+        <text x="212" y="153" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="22" fill="#0a0a0a">$</text>
+        <rect x="140" y="186" width="68" height="11" rx="5.5" fill="#ffa8d5" stroke="#0a0a0a" stroke-width="2"/>
+        <rect x="140" y="202" width="46" height="8" rx="4" fill="#ffa8d5" stroke="#0a0a0a" stroke-width="1.8"/>
+        <circle cx="242" cy="186" r="16" fill="#ff5c35" stroke="#0a0a0a" stroke-width="2.5"/>
+        <circle cx="242" cy="186" r="6" fill="#c93818"/>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- ============================================================
+     YELLOW WORKSPACE BAND
+     ============================================================ -->
+<main class="yellow-band">
+  <div class="workspace-grid">
+
+    <div class="views-column">
+
+      <!-- DASHBOARD -->
+      <section class="view active" id="view-dashboard">
+        <div class="section-header-row">
+          <div>
+            <span class="mini-badge">OVERVIEW</span>
+            <h2 class="serif-section-title">Add friendly habits, <em>crush tasks</em></h2>
+          </div>
+          <button class="btn-black-brutal" id="editNameBtn">Change Name</button>
+        </div>
+
+        <!-- Quick Capture + Templates -->
+        <div class="quick-capture-bar">
+          <input id="quickInput" class="input quick-input" placeholder="Quick add: Physics assignment tomorrow !high  or  Read 20 pages #habit">
+          <button class="btn-black-brutal" id="quickAddConfirm">Add</button>
+        </div>
+        <div class="templates-row" id="templatesRow">
+          <span class="template-label">Templates:</span>
+          <button class="template-chip" data-template="exam">Exam Prep</button>
+          <button class="template-chip" data-template="morning">Morning Routine</button>
+          <button class="template-chip" data-template="coding">Coding Sprint</button>
+          <button class="template-chip" data-template="fitness">Fitness</button>
+        </div>
+
+        <div class="stats-grid" id="dashStats"></div>
+
+        <div class="dash-two-col">
+          <div class="pop-card white-card">
+            <div class="pop-card-head">
+              <h3>Today's Habits</h3>
+              <button class="link-pill" data-goto="habits">Manage →</button>
+            </div>
+            <div id="dashHabits"></div>
+          </div>
+          <div class="pop-card cyan-card">
+            <div class="pop-card-head">
+              <h3>Priority Tasks</h3>
+              <button class="link-pill" data-goto="tasks">Manage →</button>
+            </div>
+            <div id="dashTasks"></div>
+          </div>
+        </div>
+
+        <!-- Upcoming Exams -->
+        <div class="pop-card white-card" id="dashExamsCard">
+          <div class="pop-card-head">
+            <h3>Upcoming Exams</h3>
+            <button class="link-pill" id="manageExamsBtn">Manage →</button>
+          </div>
+          <div id="dashExams"></div>
+        </div>
+      </section>
+
+      <!-- HABITS -->
+      <section class="view" id="view-habits">
+        <div class="section-header-row">
+          <div>
+            <span class="mini-badge">HABITS</span>
+            <h2 class="serif-section-title">Build <em>unstoppable</em> streaks</h2>
+          </div>
+          <div class="habits-header-right">
+            <span class="token-badge" id="tokenBadge">🛡️ 2 skips left</span>
+            <button class="btn-black-brutal" id="addHabitBtn">+ New Habit</button>
+          </div>
+        </div>
+        <div class="pop-card white-card">
+          <div id="habitList"></div>
+        </div>
+      </section>
+
+      <!-- TASKS -->
+      <section class="view" id="view-tasks">
+        <div class="section-header-row">
+          <div>
+            <span class="mini-badge">TASKS</span>
+            <h2 class="serif-section-title">Plan, prioritize, <em>finish</em></h2>
+          </div>
+          <button class="btn-black-brutal" id="addTaskBtn">+ New Task</button>
+        </div>
+        <div class="filters" id="taskFilters">
+          <button class="chip active" data-filter="all">All</button>
+          <button class="chip" data-filter="pending">Pending</button>
+          <button class="chip" data-filter="completed">Completed</button>
+          <button class="chip" data-filter="overdue">Overdue</button>
+        </div>
+        <div id="taskList"></div>
+      </section>
+
+      <!-- ANALYTICS -->
+      <section class="view" id="view-analytics">
+        <div class="section-header-row">
+          <div>
+            <span class="mini-badge">ANALYTICS</span>
+            <h2 class="serif-section-title">Your momentum in <em>full colour</em></h2>
+          </div>
+        </div>
+
+        <div class="stats-grid" id="analyticsStats"></div>
+
+        <div class="pop-card white-card">
+          <div class="pop-card-head">
+            <h3>Activity Heatmap</h3>
+            <span class="mini-badge">Last 6 months</span>
+          </div>
+          <div class="heat-scroll">
+            <div class="heat-grid" id="heatmapGrid"></div>
+          </div>
+          <div class="heat-legend">
+            <span>Less</span>
+            <span class="legend-cell" style="background:var(--heat0)"></span>
+            <span class="legend-cell" style="background:var(--heat1)"></span>
+            <span class="legend-cell" style="background:var(--heat2)"></span>
+            <span class="legend-cell" style="background:var(--heat3)"></span>
+            <span class="legend-cell" style="background:var(--heat4)"></span>
+            <span>More</span>
+          </div>
+        </div>
+
+        <div class="chart-grid">
+          <div class="pop-card white-card">
+            <div class="pop-card-head"><h3>Weekly Activity</h3></div>
+            <div class="chart-card"><canvas id="weeklyChart"></canvas></div>
+          </div>
+          <div class="pop-card pink-card">
+            <div class="pop-card-head"><h3>Monthly Activity</h3></div>
+            <div class="chart-card"><canvas id="monthlyChart"></canvas></div>
+          </div>
+        </div>
+
+        <div class="pop-card white-card">
+          <div class="pop-card-head"><h3>Habit Consistency (30d)</h3></div>
+          <div id="habitChartWrap"></div>
+        </div>
+      </section>
+
+      <!-- FOCUS MODE -->
+      <section class="view" id="view-focus">
+        <div class="section-header-row">
+          <div>
+            <span class="mini-badge">FOCUS MODE</span>
+            <h2 class="serif-section-title">Lock in with <em>Pomodoro</em></h2>
+          </div>
+        </div>
+
+        <div class="focus-grid">
+          <div class="pop-card blue-focus-card">
+            <div class="mode-tabs" id="modeTabs">
+              <button class="mode-tab active" data-mode="focus">Focus · 25m</button>
+              <button class="mode-tab" data-mode="short">Short · 5m</button>
+              <button class="mode-tab" data-mode="long">Long · 15m</button>
+            </div>
+            <div class="timer-ring">
+              <svg viewBox="0 0 220 220">
+                <circle class="ring-bg" cx="110" cy="110" r="96"/>
+                <circle class="ring-fg" id="timerProgress" cx="110" cy="110" r="96"/>
+              </svg>
+              <div class="timer-time" id="timerTime">25:00</div>
+            </div>
+            <div class="timer-actions">
+              <button class="btn-white-brutal" id="timerStartBtn">Start</button>
+              <button class="btn-pink-brutal" id="timerResetBtn">Reset</button>
+            </div>
+            <div class="sound-toggles" id="soundToggles">
+              <button class="sound-btn" data-sound="rain">🌧️ Rain</button>
+              <button class="sound-btn" data-sound="brown">🟤 Brown</button>
+              <button class="sound-btn" data-sound="lofi">🎧 Lo-Fi</button>
+            </div>
+          </div>
+
+          <div class="focus-side">
+            <div class="stats-grid" id="focusStats" style="grid-template-columns:1fr 1fr"></div>
+            <div class="pop-card white-card">
+              <div class="pop-card-head"><h3>Recent Sessions</h3></div>
+              <div id="focusList"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- PHONE MOCKUP -->
+    <aside class="phone-column">
+      <div class="phone-frame">
+        <div class="phone-notch">
+          <span>9:41</span>
+          <span class="phone-island"></span>
+          <span>5G 🔋</span>
+        </div>
+        <div class="phone-screen">
+          <div class="phone-big-outline" id="phoneBigWord">FLOW</div>
+          <div class="phone-progress-block">
+            <div class="phone-row">
+              <span>Daily Progress</span>
+              <strong id="phonePct">0%</strong>
+            </div>
+            <div class="phone-bar">
+              <div class="phone-bar-fill" id="phoneBarFill"></div>
+            </div>
+          </div>
+          <div class="phone-mini-stats">
+            <div class="phone-stat-box">
+              <span>Habits</span>
+              <strong id="phoneHabits">0/0</strong>
+            </div>
+            <div class="phone-stat-box">
+              <span>Streak</span>
+              <strong id="phoneStreak">0🔥</strong>
+            </div>
+          </div>
+          <button class="phone-cta" id="phoneQuickHabit">+ Quick Habit</button>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+</main>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" role="presentation">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <h3 id="modalTitle"></h3>
+      <button class="close-x" id="modalClose" aria-label="Close">✕</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Chart.js + App JS (Chart loads first so no race condition) -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
